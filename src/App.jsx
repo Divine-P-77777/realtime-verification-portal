@@ -1,18 +1,24 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
 
-function App() {  
+
+import './App.css'
+import WorkflowEngine from './WorkflowEngine'
+import Footer from './Footer'
+import Navbar from './Navbar'
+
+
+function App() {
   const [count, setCount] = useState(0)
 
   return (
-   <>
-   
-   <div className='text-red-500'>
-    Hi</div>
-  
-  </>
+    <>
+      <Navbar />
+      <WorkflowEngine />
+      <Footer />
+
+
+
+    </>
   )
 }
 
