@@ -1,7 +1,8 @@
 import React from 'react'
 import TaskCard from './TaskCard'
+import EmptyState from './ui/EmptyState'
 
-const Column = ({ type, tasks, handleStatusUpdate }) => {
+const Column = ({ type, tasks, handleStatusUpdate, isOffline }) => {
 
   const bgColors = {
     'PENDING': 'bg-blue-500',
@@ -26,15 +27,13 @@ const Column = ({ type, tasks, handleStatusUpdate }) => {
       </div>
 
       <div className='flex flex-col gap-2'>
-        {tasks.map((item) => (
-
-          <TaskCard key={item.id} task={item} handleStatusUpdate={handleStatusUpdate} />
-
-        ))}
-
-
-
+        {tasks.length === 0 ? (
+          <EmptyState />
+        ) : (
+          tasks.map((item) => <TaskCard key={item.id} task={item} handleStatusUpdate={handleStatusUpdate} isOffline={isOffline} />)
+        )}
       </div>
+
 
     </div>
   )

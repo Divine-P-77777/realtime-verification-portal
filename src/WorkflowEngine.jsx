@@ -12,7 +12,7 @@ const WorkflowEngine = () => {
         { id: 4, title: 'Task Alpha 4', status: 'APPROVED' },
     ])
     const [isloading, setLoading] = useState(true)
-
+    const [isOffline, setOffline] = useState(false)
 
 
     const ws = useRef(null);
@@ -27,6 +27,7 @@ const WorkflowEngine = () => {
         ws.current.onopen = () => {
             console.log('WebSocket Connected');
             setLoading(false)
+            setOffline(false);
         };
 
         ws.current.onmessage = (event) => {
@@ -55,6 +56,7 @@ const WorkflowEngine = () => {
 
         ws.current.onclose = () => {
             console.log('WebSocket Disconnected');
+            setOffline(true)
         };
 
         return () => {
@@ -93,9 +95,9 @@ const WorkflowEngine = () => {
             <main className="min-h-screen bg-gray-50 p-8 flex flex-col">
                 <div className="flex flex-col md:flex-row md:justify-center items-center md:items-start gap-6 overflow-x-auto pb-4 w-full">
 
-                    <Column type="PENDING" tasks={pendingtask} handleStatusUpdate={handleStatusUpdate} />
-                    <Column type="IN PROGRESS" tasks={progresstask} handleStatusUpdate={handleStatusUpdate} />
-                    <Column type="COMPLETED" tasks={completedtask} handleStatusUpdate={handleStatusUpdate} />
+                    <Column type="PENDING" tasks={pendingtask} handleStatusUpdate={handleStatusUpdate} isOffline={isOffline} />
+                    <Column type="IN PROGRESS" tasks={progresstask} handleStatusUpdate={handleStatusUpdate} isOffline={isOffline} />
+                    <Column type="COMPLETED" tasks={completedtask} handleStatusUpdate={handleStatusUpdate} isOffline={isOffline} />
 
                 </div>
 
