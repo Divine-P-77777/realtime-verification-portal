@@ -1,23 +1,26 @@
 import React from 'react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom';
+
 const Navbar = () => {
 
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-      <header className='flex relative justify-between py-4 px-10 bg-purple-200 text-black'>
-        <div className='flex justify-center items-center gap-3'>
-          <div><img src="" alt="logo" /></div>
-          <div> <p>RealTime-Operations</p></div>
-        </div>
+      <header className='flex sticky top-0 justify-between py-4 px-10 bg-purple-200 text-black z-50'>
+        <Link to="/">
+          <div className='flex justify-center items-center gap-3'>
+            <div><img src="./logo.png" className="w-8 h-8" alt="logo" /></div>
+            <div> <p>RealTime-Operations</p></div>
+          </div>
+        </Link>
         <nav>
           <ul className='md:flex hidden  justify-center gap-10'>
 
-            <li><a href="/">Home</a></li>
-            <li><a href="/">Dashboard</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/contact">Contact</a></li>
+            <li className='hover:text-purple-900 hover:scale-110 transition-all duration-300 cursor-pointer'><Link to="/">Dashboard</Link></li>
+            <li className='hover:text-purple-900 hover:scale-110 transition-all duration-300 cursor-pointer'><Link to="/about">About</Link></li>
+            <li className='hover:text-purple-900 hover:scale-110 transition-all duration-300 cursor-pointer'><Link to="/contact">Contact</Link></li>
 
           </ul>
         </nav>
@@ -30,11 +33,13 @@ const Navbar = () => {
 
         </button>
         {isOpen && (
-          <ul className='md:hidden flex flex-col gap-10 absolute top-full left-0 w-full h-screen bg-purple-200 text-black text-center'>
-            <li><a href="/">Home</a></li>
-            <li><a href="/">Dashboard</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/contact">Contact</a></li>
+          <ul className='md:hidden flex flex-col justify-center gap-12 absolute top-full left-0 w-full h-screen bg-purple-200 text-black text-center'>
+
+            <li className='hover:text-purple-900 hover:scale-110 transition-all duration-300 cursor-pointer'><Link to="/" onClick={() => setIsOpen(false)}>Dashboard</Link></li>
+
+            <li className='hover:text-purple-900 hover:scale-110 transition-all duration-300 cursor-pointer'><Link to="/about" onClick={() => setIsOpen(false)}>About</Link></li>
+
+            <li className='hover:text-purple-900 hover:scale-110 transition-all duration-300 cursor-pointer'><Link to="/contact" onClick={() => setIsOpen(false)}>Contact</Link></li>
           </ul>
         )}
       </header>
