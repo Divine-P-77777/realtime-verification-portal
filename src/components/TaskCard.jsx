@@ -13,7 +13,7 @@ const TaskCard = ({ task, handleStatusUpdate, isOffline }) => {
         <>
 
 
-            <div className='bg-white border border-gray-200 shadow-sm rounded-lg p-4 flex flex-col gap-3 cursor-grab hover:shadow-lg hover:-translate-y-1 transition-all duration-200 w-full'>
+            <article className='bg-white border border-gray-200 shadow-sm rounded-lg p-4 flex flex-col gap-3 cursor-grab hover:shadow-lg hover:-translate-y-1 transition-all duration-200 w-full'>
 
                 <div className='flex justify-between items-center gap-8'>
                     <div className="text-xs text-gray-500 font-medium">{task.id}</div>
@@ -32,6 +32,7 @@ const TaskCard = ({ task, handleStatusUpdate, isOffline }) => {
                             <div className="relative group flex justify-center">
                                 <span className={isOffline ? "cursor-not-allowed" : ""}>
                                     <button
+                                        aria-label={`Approve task ${task.title}`}
                                         disabled={isOffline}
                                         className={`bg-emerald-100 text-emerald-800 hover:bg-emerald-200 hover:scale-105 transition-all px-3 py-1.5 rounded-lg text-sm font-medium disabled:opacity-50 ${isOffline ? 'pointer-events-none' : ''}`}
                                         onClick={() => handleUpdate(task.id, 'APPROVED')}
@@ -52,6 +53,7 @@ const TaskCard = ({ task, handleStatusUpdate, isOffline }) => {
                             <div className="relative group flex justify-center">
                                 <span className={isOffline ? "cursor-not-allowed" : ""}>
                                     <button
+                                        aria-label={`Reject task ${task.title}`}
                                         disabled={isOffline}
                                         className={`bg-rose-100 text-rose-800 hover:bg-rose-200 hover:scale-105 transition-all px-3 py-1.5 rounded-lg text-sm font-medium disabled:opacity-50 ${isOffline ? 'pointer-events-none' : ''}`}
                                         onClick={() => handleUpdate(task.id, 'REJECTED')}
@@ -76,7 +78,7 @@ const TaskCard = ({ task, handleStatusUpdate, isOffline }) => {
                 </div>
 
 
-            </div>
+            </article>
         </>
 
     )

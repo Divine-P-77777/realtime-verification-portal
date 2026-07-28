@@ -5,15 +5,15 @@ import EmptyState from './ui/EmptyState'
 const Column = ({ type, tasks, handleStatusUpdate, isOffline }) => {
 
   const bgColors = {
-    'PENDING': 'bg-blue-500',
-    'IN PROGRESS': 'bg-yellow-500',
-    'COMPLETED': 'bg-green-500'
+    'PENDING': 'bg-blue-800',
+    'IN PROGRESS': 'bg-yellow-800',
+    'COMPLETED': 'bg-green-800'
   };
 
   const textColors = {
-    'PENDING': 'text-blue-500',
-    'IN PROGRESS': 'text-yellow-500',
-    'COMPLETED': 'text-green-500'
+    'PENDING': 'text-blue-800',
+    'IN PROGRESS': 'text-yellow-800',
+    'COMPLETED': 'text-green-800'
   };
 
   return (
