@@ -16,48 +16,60 @@ const WorkflowEngine = () => {
 
 
     const ws = useRef(null);
+    const retryDelay = useRef(1000);
 
 
+
+    // WebSocket's Logics
     useEffect(() => {
+        const connectWebSocket = () => {
+            const socket = new WebSocket('wss://ws.postman-echo.com/raw');
+            ws.current = socket;
 
-        const socket = new WebSocket('wss://ws.postman-echo.com/raw');
+            ws.current.onopen = () => {
+                console.log('WebSocket Connected');
+                setLoading(false);
+                setOffline(false);
+                retryDelay.current = 1000;
+            };
 
-        ws.current = socket;
+            ws.current.onmessage = (event) => {
+                console.log("2. Received message from server:", event.data);
+                try {
+                    const data = JSON.parse(event.data);
 
-        ws.current.onopen = () => {
-            console.log('WebSocket Connected');
-            setLoading(false)
-            setOffline(false);
-        };
+                    if (data.type === 'STATUS_UPDATE') {
+                        console.log("[Analytics] Task status mutated via WebSocket", data);
 
-        ws.current.onmessage = (event) => {
-            console.log("2. Received message from server:", event.data);
-            try {
-                const data = JSON.parse(event.data);
-
-                if (data.type === 'STATUS_UPDATE') {
-                    console.log("[Analytics] Task status mutated via WebSocket", data);
-
-                    setTask((prevTasks) => {
-                        return prevTasks.map((task) => {
-                            if (task.id === data.taskId) {
-                                console.log("3. Updating task in state!");
-                                return { ...task, status: data.newStatus };
-                            }
-                            return task;
+                        setTask((prevTasks) => {
+                            return prevTasks.map((task) => {
+                                if (task.id === data.taskId) {
+                                    console.log("3. Updating task in state!");
+                                    return { ...task, status: data.newStatus };
+                                }
+                                return task;
+                            });
                         });
-                    });
+                    }
+                } catch (err) {
+                    console.log("Ignored non-JSON message:", event.data);
                 }
-            } catch (err) {
-                console.log("Ignored non-JSON message:", event.data);
-            }
+            };
+
+            ws.current.onclose = () => {
+                console.log('WebSocket Disconnected');
+                setOffline(true);
+                // Exponential backoff
+                console.log(`Reconnecting in ${retryDelay.current / 1000} seconds...`);
+
+                setTimeout(() => {
+                    retryDelay.current = retryDelay.current * 2;
+                    connectWebSocket();
+                }, retryDelay.current);
+            };
         };
 
-
-        ws.current.onclose = () => {
-            console.log('WebSocket Disconnected');
-            setOffline(true)
-        };
+        connectWebSocket();
 
         return () => {
             if (ws.current) {
@@ -65,6 +77,7 @@ const WorkflowEngine = () => {
             }
         };
     }, []);
+
 
 
     const handleStatusUpdate = (taskId, newStatus) => {
