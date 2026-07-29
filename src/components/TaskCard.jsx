@@ -1,5 +1,3 @@
-import React from 'react'
-
 const TaskCard = ({ task, handleStatusUpdate, isOffline }) => {
 
     const handleUpdate = (taskId, newStatus) => {

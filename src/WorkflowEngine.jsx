@@ -1,4 +1,3 @@
-import React from 'react'
 import { useState, useEffect, useRef } from 'react'
 import Column from './components/Column'
 import LoadingSpinner from './components/ui/LoadingSpinner'
